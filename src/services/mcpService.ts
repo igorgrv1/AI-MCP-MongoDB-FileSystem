@@ -2,6 +2,7 @@ import { MultiServerMCPClient } from "@langchain/mcp-adapters";
 import { getMongoDBTool } from "../tools/mongodbTool.ts";
 import { getCSVTOJSONTool } from "../tools/csvToJSONTool.ts";
 import { getFSTool } from "../tools/fsTool.ts";
+import { getExchangeRateTool } from "../tools/exchangeRateTool.ts";
 
 export const getMCPTools = async () => {
   const client = new MultiServerMCPClient({
@@ -18,6 +19,7 @@ export const getMCPTools = async () => {
 
   return [
     ...mcpTools,
-    getCSVTOJSONTool()
+    getCSVTOJSONTool(),
+    getExchangeRateTool(),
   ];
 };
